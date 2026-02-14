@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebDev | Admin ID Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-white min-h-screen flex items-center justify-center p-6">
+
+    <div class="bg-slate-800 p-8 rounded-3xl shadow-2xl border border-slate-700 w-full max-w-md">
+        <h1 class="text-2xl font-bold text-orange-400 mb-6 uppercase tracking-wider">ID Generator</h1>
+        
+        <div class="space-y-4">
+            <div>
+                <label class="text-xs font-bold text-slate-500 uppercase">New User ID</label>
+                <input type="text" id="newID" placeholder="e.g., team_punjab" class="w-full p-4 mt-1 bg-slate-700 rounded-xl outline-none focus:ring-2 focus:ring-orange-400">
+            </div>
+            <div>
+                <label class="text-xs font-bold text-slate-500 uppercase">Set Password</label>
+                <input type="text" id="newPass" placeholder="e.g., 12345" class="w-full p-4 mt-1 bg-slate-700 rounded-xl outline-none focus:ring-2 focus:ring-orange-400">
+            </div>
+            
+            <button onclick="generateUser()" class="w-full bg-orange-500 text-white py-4 rounded-xl font-black hover:bg-orange-600 transition-all shadow-lg shadow-orange-900/20">
+                ACTIVATE PAID ACCESS
+            </button>
+        </div>
+
+        <div id="status" class="mt-6 text-center text-sm font-medium"></div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBoNoWEkcKl_PBMOicwJf0XlMmNPKYNxH4",
+            authDomain: "quickbill-pro-001.firebaseapp.com",
+            projectId: "quickbill-pro-001",
+            storageBucket: "quickbill-pro-001.firebasestorage.app",
+            messagingSenderId: "892705137628",
+            appId: "1:892705137628:web:8635163a128f817ae76519"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        window.generateUser = async function() {
+            const id = document.getElementById('newID').value;
+            const pw = document.getElementById('newPass').value;
+            const status = document.getElementById('status');
+
+            if(!id || !pw) return alert("Fill all fields!");
+
+            try {
+                // This creates the user in your database
+                await setDoc(doc(db, "users", id), {
+                    password: pw,
+                    isPaid: true,
+                    createdDate: new Date().toISOString()
+                });
+                status.className = "mt-6 text-center text-sm font-medium text-green-400";
+                status.innerText = "Success! ID '" + id + "' is now active.";
+            } catch (e) {
+                status.className = "mt-6 text-center text-sm font-medium text-red-400";
+                status.innerText = "Error: " + e.message;
+            }
+        }
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebDev | Admin ID Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-white min-h-screen flex items-center justify-center p-6">
+
+    <div class="bg-slate-800 p-8 rounded-3xl shadow-2xl border border-slate-700 w-full max-w-md">
+        <h1 class="text-2xl font-bold text-orange-400 mb-6 uppercase tracking-wider">ID Generator</h1>
+        
+        <div class="space-y-4">
+            <div>
+                <label class="text-xs font-bold text-slate-500 uppercase">New User ID</label>
+                <input type="text" id="newID" placeholder="e.g., team_punjab" class="w-full p-4 mt-1 bg-slate-700 rounded-xl outline-none focus:ring-2 focus:ring-orange-400">
+            </div>
+            <div>
+                <label class="text-xs font-bold text-slate-500 uppercase">Set Password</label>
+                <input type="text" id="newPass" placeholder="e.g., 12345" class="w-full p-4 mt-1 bg-slate-700 rounded-xl outline-none focus:ring-2 focus:ring-orange-400">
+            </div>
+            
+            <button onclick="generateUser()" class="w-full bg-orange-500 text-white py-4 rounded-xl font-black hover:bg-orange-600 transition-all shadow-lg shadow-orange-900/20">
+                ACTIVATE PAID ACCESS
+            </button>
+        </div>
+
+        <div id="status" class="mt-6 text-center text-sm font-medium"></div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBoNoWEkcKl_PBMOicwJf0XlMmNPKYNxH4",
+            authDomain: "quickbill-pro-001.firebaseapp.com",
+            projectId: "quickbill-pro-001",
+            storageBucket: "quickbill-pro-001.firebasestorage.app",
+            messagingSenderId: "892705137628",
+            appId: "1:892705137628:web:8635163a128f817ae76519"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        window.generateUser = async function() {
+            const id = document.getElementById('newID').value;
+            const pw = document.getElementById('newPass').value;
+            const status = document.getElementById('status');
+
+            if(!id || !pw) return alert("Fill all fields!");
+
+            try {
+                // This creates the user in your database
+                await setDoc(doc(db, "users", id), {
+                    password: pw,
+                    isPaid: true,
+                    createdDate: new Date().toISOString()
+                });
+                status.className = "mt-6 text-center text-sm font-medium text-green-400";
+                status.innerText = "Success! ID '" + id + "' is now active.";
+            } catch (e) {
+                status.className = "mt-6 text-center text-sm font-medium text-red-400";
+                status.innerText = "Error: " + e.message;
+            }
+        }
+    </script>
+</body>
+</html>
